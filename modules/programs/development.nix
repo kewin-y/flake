@@ -1,11 +1,11 @@
 {
   pkgs,
   lib,
-  inputs,
   ...
 }: let
 in {
-  programs.nix-ld.enable = true;
+  # programs.nix-ld.enable = true;
+  # nix-ld is managed in python.nix
 
   programs.direnv = {
     enable = true;
@@ -18,12 +18,16 @@ in {
   };
 
   environment.systemPackages = let
-    or-pkgs = inputs.openresearch.packages.${pkgs.stdenv.hostPlatform.system};
-    openresearch = or-pkgs.openresearch;
-    orx = or-pkgs.orx;
+    pythonPackages = pythonPkgs:
+      lib.attrValues {
+        inherit
+          (pythonPkgs)
+          fastapi
+          ;
+      };
+    pythonEnv = pkgs.python3.withPackages pythonPackages;
   in
     lib.attrValues {
-      inherit openresearch orx;
       inherit
         (pkgs)
         typst
@@ -49,6 +53,8 @@ in {
         opencode
         pi-coding-agent
         antigravity-cli
+        vscode
         ;
-    };
+    }
+    ++ [pythonEnv];
 }
