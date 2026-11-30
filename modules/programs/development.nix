@@ -48,6 +48,7 @@ in {
         t3code
         opencode
         pi-coding-agent
+        antigravity-cli
         ;
     };
 }
