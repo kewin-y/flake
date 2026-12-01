@@ -1,13 +1,14 @@
 {
   pkgs,
   inputs,
+  withVulkan,
   ...
 }: {
   environment.sessionVariables = {
     BROWSER = "helium";
   };
   environment.systemPackages = [
-    inputs.helium.packages.${pkgs.stdenv.hostPlatform.system}.helium
+    (withVulkan inputs.helium.packages.${pkgs.stdenv.hostPlatform.system}.helium)
   ];
   xdg.mime = let
     value = "helium.desktop";

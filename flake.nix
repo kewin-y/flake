@@ -40,6 +40,8 @@
 
     wrapped = import ./wrapped {inherit pkgs theme;};
 
+    withVulkan = import ./withVulkan.nix {inherit pkgs lib;};
+
     mkSystem = hname:
       nixpkgs.lib.nixosSystem {
         modules =
@@ -51,7 +53,7 @@
             lanzaboote.nixosModules.lanzaboote
             hjem.nixosModules.default
           ];
-        specialArgs = {inherit inputs base theme wrapped;};
+        specialArgs = {inherit inputs base theme wrapped withVulkan;};
       };
   in {
     nixosConfigurations = {

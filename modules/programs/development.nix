@@ -1,6 +1,7 @@
 {
   pkgs,
   lib,
+  withVulkan,
   ...
 }: let
 in {
@@ -49,12 +50,14 @@ in {
         # GUYS I'M SORRY
         codex
         claude-code
-        t3code
         opencode
         pi-coding-agent
         antigravity-cli
         vscode
         ;
     }
-    ++ [pythonEnv];
+    ++ [
+      pythonEnv
+      (withVulkan pkgs.t3code)
+    ];
 }

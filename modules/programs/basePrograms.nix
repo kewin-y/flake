@@ -2,6 +2,7 @@
   pkgs,
   lib,
   wrapped,
+  withVulkan,
   ...
 }: {
   environment.systemPackages =
@@ -24,7 +25,6 @@
         inkscape
         libreoffice
         tree
-        chromium
         obsidian
         keepassxc
         melonds
@@ -44,6 +44,7 @@
     }
     ++ lib.attrValues wrapped
     ++ [
+      (withVulkan pkgs.chromium)
       ((pkgs.steam.override {
         extraPkgs = pkgs:
           with pkgs; [
