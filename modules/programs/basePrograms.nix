@@ -25,7 +25,6 @@
         inkscape
         libreoffice
         tree
-        obsidian
         keepassxc
         melonds
         anki
@@ -45,6 +44,7 @@
     ++ lib.attrValues wrapped
     ++ [
       (withVulkan pkgs.chromium)
+      (withVulkan pkgs.obsidian)
       ((pkgs.steam.override {
         extraPkgs = pkgs:
           with pkgs; [
