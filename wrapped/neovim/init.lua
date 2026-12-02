@@ -223,6 +223,21 @@ require("obsidian").setup({
   frontmatter = {
     enabled = false,
   },
+  ui = {
+    hl_groups = {
+      ObsidianTodo = { link = "DiagnosticInfo" },
+      ObsidianDone = { link = "DiagnosticOk" },
+      ObsidianRightArrow = { link = "DiagnosticInfo" },
+      ObsidianTilde = { link = "DiagnosticError" },
+      ObsidianImportant = { link = "DiagnosticError" },
+      ObsidianBullet = { link = "@markup.list" },
+      ObsidianRefText = { link = "markdownLinkText" },
+      ObsidianExtLinkIcon = { link = "@markup.link" },
+      ObsidianTag = { link = "@markup.link" },
+      ObsidianBlockID = { link = "Comment" },
+      ObsidianHighlightText = { link = "Search" },
+    },
+  },
   callbacks = {
     enter_note = function(_)
       vim.keymap.set(
