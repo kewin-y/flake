@@ -29,7 +29,9 @@
         melonds
         anki
         ripgrep
-        pinta
+
+        photocraft
+
         # whatever
         dpkg
         wdisplays
