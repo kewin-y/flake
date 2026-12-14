@@ -47,17 +47,10 @@ in {
         gh
         ty
         ruff
-        # GUYS I'M SORRY
-        codex
-        claude-code
         opencode
-        pi-coding-agent
-        antigravity-cli
-        vscode
         ;
     }
     ++ [
       pythonEnv
-      (withVulkan pkgs.t3code)
     ];
 }
