@@ -43,6 +43,8 @@ vim.pack.add({
   { src = "https://github.com/ibhagwan/fzf-lua" },
   { src = "https://github.com/obsidian-nvim/obsidian.nvim", version = vim.version.range("*") },
   { src = "https://github.com/L3MON4D3/LuaSnip", version = vim.version.range("^2") },
+  { src = "https://github.com/iurimateus/luasnip-latex-snippets.nvim" },
+  { src = "https://github.com/lervag/vimtex" },
   { src = "https://github.com/chomosuke/typst-preview.nvim" },
   { src = "https://github.com/neogitorg/neogit" },
   { src = "https://github.com/dlyongemallo/diffview-plus.nvim" },
@@ -283,16 +285,23 @@ require("luau-lsp").setup({
   },
 })
 
+-- vimtex
+vim.g.tex_flavor = "latex"
+vim.g.vimtex_view_method = "sioyek"
+
 -- luasnip
 local ls = require("luasnip")
 ls.setup({ enable_autosnippets = true })
 require("luasnip.loaders.from_lua").load({ paths = config_dir .. "/snippets/" })
+require("luasnip-latex-snippets").setup({
+  allow_on_markdown = true,
+})
 
 local function feedkeys(keys)
   vim.api.nvim_feedkeys(vim.api.nvim_replace_termcodes(keys, true, false, true), "n", true)
 end
 
-vim.keymap.set({ "i" }, "<C-b>", function()
+vim.keymap.set({ "i" }, "<C-l>", function()
   ls.expand()
 end, { silent = true })
 
@@ -358,10 +367,6 @@ vim.keymap.set("n", "<leader>tt", "<Cmd>tabnew<CR>")
 vim.keymap.set("n", "<leader>tw", "<Cmd>tabclose<CR>")
 vim.keymap.set("n", "<A-l>", "<Cmd>tabnext<CR>")
 vim.keymap.set("n", "<A-h>", "<Cmd>tabprevious<CR>")
-vim.keymap.set("i", "<C-h>", "<Left>", { desc = "move left" })
-vim.keymap.set("i", "<C-l>", "<Right>", { desc = "move right" })
-vim.keymap.set("i", "<C-j>", "<Down>", { desc = "move down" })
-vim.keymap.set("i", "<C-k>", "<Up>", { desc = "move up" })
 vim.keymap.set("n", "<leader>fn", function()
   vim.fn.setreg("+", vim.fn.expand("%"))
 end, { noremap = true, silent = true })

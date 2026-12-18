@@ -15,6 +15,9 @@
     #typst
     pkgs.websocat
 
+    # latex
+    (pkgs.texliveMedium.withPackages (ps: [ps.biber]))
+
     pkgs.lua-language-server
     pkgs.stylua
     pkgs.alejandra
