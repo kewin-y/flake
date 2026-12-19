@@ -48,6 +48,7 @@ in {
         ty
         ruff
         opencode
+        paseo-desktop
         ;
     }
     ++ [
