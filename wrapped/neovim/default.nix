@@ -12,9 +12,6 @@
     pkgs.prettierd
     pkgs.typstyle
 
-    #typst
-    pkgs.websocat
-
     # latex
     (pkgs.texliveMedium.withPackages (ps: [ps.biber]))
 

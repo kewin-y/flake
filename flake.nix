@@ -34,7 +34,7 @@
     base = import ./base.nix;
 
     theme = import ./theme.nix {
-      themeName = "zenwritten-light";
+      themeName = "zenwritten-dark";
       inherit lib;
     };
 

@@ -45,7 +45,6 @@ vim.pack.add({
   { src = "https://github.com/L3MON4D3/LuaSnip", version = vim.version.range("^2") },
   { src = "https://github.com/iurimateus/luasnip-latex-snippets.nvim" },
   { src = "https://github.com/lervag/vimtex" },
-  { src = "https://github.com/chomosuke/typst-preview.nvim" },
   { src = "https://github.com/neogitorg/neogit" },
   { src = "https://github.com/dlyongemallo/diffview-plus.nvim" },
   { src = "https://github.com/zenbones-theme/zenbones.nvim" },
@@ -53,7 +52,7 @@ vim.pack.add({
   { src = "https://github.com/rktjmp/lush.nvim" },
 })
 
-vim.opt.background = "light"
+vim.opt.background = "dark"
 vim.cmd.colorscheme("zenwritten")
 vim.api.nvim_set_hl(0, "NormalFloat", { link = "Pmenu" })
 vim.api.nvim_set_hl(0, "FloatBorder", { link = "Pmenu" })
@@ -168,7 +167,7 @@ require("fzf-lua").setup({
     },
   },
   defaults = {
-    file_icons = "mini",
+    file_icons = false
   },
   winopts = {
     border = "single",
@@ -325,28 +324,6 @@ vim.keymap.set({ "i", "s" }, "<C-k>", function()
   end
 end, { silent = true })
 
--- Typst preview
-
-local function get_exec(name)
-  if vim.fn.executable(name) == 1 then
-    local p = vim.fn.exepath(name)
-    if p ~= "" then
-      return p
-    end
-  end
-  return nil
-end
-
-local tinymist_exec = get_exec("tinymist")
-local websocat_exec = get_exec("websocat")
-
-require("typst-preview").setup({
-  dependencies_bin = {
-    ["tinymist"] = tinymist_exec,
-    ["websocat"] = websocat_exec,
-  },
-})
-
 -- neogit
 require("neogit").setup({})
 vim.keymap.set("n", "<leader>gg", "<cmd>Neogit<cr>", { desc = "Open Neogit UI" })
@@ -354,15 +331,15 @@ vim.keymap.set("n", "<leader>gg", "<cmd>Neogit<cr>", { desc = "Open Neogit UI" }
 -- keymaps
 vim.keymap.set("i", "<C-Space>", "<C-x><C-o>", { noremap = true, silent = true })
 vim.keymap.set("n", "<Esc>", "<cmd>noh<CR>", { silent = true })
-vim.keymap.set({ "n", "v" }, "k", [[v:count || mode(1)[0:1] == "no" ? "k" : "gk"]], { expr = true })
-vim.keymap.set({ "n", "v" }, "j", [[v:count || mode(1)[0:1] == "no" ? "j" : "gj"]], { expr = true })
-vim.keymap.set({ "n", "v" }, "<leader>y", [["+y]])
+vim.keymap.set({ "n", "x" }, "k", [[v:count || mode(1)[0:1] == "no" ? "k" : "gk"]], { expr = true })
+vim.keymap.set({ "n", "x" }, "j", [[v:count || mode(1)[0:1] == "no" ? "j" : "gj"]], { expr = true })
+vim.keymap.set({ "n", "x" }, "<leader>y", [["+y]])
 vim.keymap.set("n", "<leader>Y", [["+Y]])
-vim.keymap.set("v", "J", ":m '>+1<CR>gv=gv", { silent = true })
-vim.keymap.set("v", "K", ":m '<-2<CR>gv=gv", { silent = true })
+vim.keymap.set("x", "J", ":m '>+1<CR>gv=gv", { silent = true })
+vim.keymap.set("x", "K", ":m '<-2<CR>gv=gv", { silent = true })
 vim.keymap.set("n", "J", "mzJ`z")
-vim.keymap.set("v", "<", "<gv")
-vim.keymap.set("v", ">", ">gv")
+vim.keymap.set("x", "<", "<gv")
+vim.keymap.set("x", ">", ">gv")
 vim.keymap.set("n", "<leader>tt", "<Cmd>tabnew<CR>")
 vim.keymap.set("n", "<leader>tw", "<Cmd>tabclose<CR>")
 vim.keymap.set("n", "<A-l>", "<Cmd>tabnext<CR>")

@@ -1,7 +1,6 @@
 {
   pkgs,
   lib,
-  withVulkan,
   ...
 }: let
 in {
@@ -49,6 +48,7 @@ in {
         ruff
         opencode
         paseo-desktop
+        claude-code
         ;
     }
     ++ [

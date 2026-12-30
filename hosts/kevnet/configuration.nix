@@ -7,10 +7,10 @@
   kevin = {
     laptop.enable = false;
     network.blocking = {
-      enable = true;
+      enable = false;
     };
     bootloader = "lanzaboote";
-    gui.color-theme = "light";
+    gui.color-theme = "dark";
   };
 
   environment.systemPackages = [

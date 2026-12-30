@@ -10,7 +10,7 @@
     network.blocking = {
       enable = false;
     };
-    gui.color-theme = "light";
+    gui.color-theme = "dark";
     bootloader = "systemd-boot";
   };
 

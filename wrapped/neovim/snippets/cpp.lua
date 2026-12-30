@@ -5,6 +5,10 @@ local function header_guard()
   return name:gsub("%.", "_"):gsub("[^%w_]", "_"):upper()
 end
 
+local function captured_var(_, snip)
+  return snip.captures[1]
+end
+
 return {
   s(
     { trig = "cp", name = "Competitive Programming Template", dscr = "Standard C++ CP boilerplate" },
@@ -38,20 +42,20 @@ return {
     t({ "", "#endif" }),
   }),
 
-  s("for", {
+  s({ trig = "for([%a_][%w_]*)", regTrig = true }, {
     t("for ("),
     i(1, "int"),
     t(" "),
-    i(2, "i"),
+    f(captured_var),
     t(" = "),
-    i(3, "0"),
+    i(2, "0"),
     t("; "),
-    rep(2),
+    f(captured_var),
     t(" < "),
-    i(4, "n"),
+    i(3, "n"),
     t("; "),
-    i(5, "++"),
-    rep(2),
+    i(4, "++"),
+    f(captured_var),
     t(") {"),
     t({ "", "  " }),
     i(0),
